@@ -93,7 +93,7 @@ window.__ModuleLoader__.load({
         const style = document.createElement('style')
         style.textContent = [
           '.dsh-btb-bar {',
-          '  display: flex; gap: 14px; align-items: center; flex-wrap: wrap;',
+          '  display: flex; gap: 14px; justify-content: flex-end; align-items: center; flex-wrap: wrap;',
           '  padding: 3px 12px; min-height: 24px; box-sizing: border-box;',
           '  border-top: 1px solid var(--dsw-alias-border-l2);',
           '  background: var(--dsw-alias-fill-l1); color: var(--dsw-alias-label-secondary);',
