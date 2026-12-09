@@ -1,9 +1,26 @@
 {
   "name": "dsh-bluetooth-battery",
   "version": "0.1.0",
-  "description": "在 DSH 底栏显示 Mac 已连接蓝牙设备的电量。",
-  "private": true,
+  "description": "在 DeepSeek Harness 底栏显示 Mac 已连接蓝牙设备的电量。",
   "type": "module",
+  "license": "MIT",
+  "author": "16bh",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "bluetooth",
+    "battery",
+    "macos"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/16bh/dsh-bluetooth-battery.git"
+  },
+  "homepage": "https://github.com/16bh/dsh-bluetooth-battery#readme",
+  "bugs": {
+    "url": "https://github.com/16bh/dsh-bluetooth-battery/issues"
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",
@@ -11,7 +28,18 @@
     "./icon": "./icon.svg"
   },
   "engines": { "dsh": ">=0.2.2-rc.5" },
-  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "docs", "icon.svg"],
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "screenshots.json"
+  ],
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml" },
     "client": {
