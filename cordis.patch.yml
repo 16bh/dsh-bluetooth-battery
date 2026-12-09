@@ -1,0 +1,3 @@
+- insert:
+    - id: bluetooth-battery
+      name: dsh-bluetooth-battery

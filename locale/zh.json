@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "蓝牙电量",
+    "description": "在 DSH 底栏显示 Mac 已连接蓝牙设备的电量。",
+    "detail": "docs/DETAIL.md"
+  }
+}

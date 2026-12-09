@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Bluetooth Battery",
+    "description": "Show the battery levels of connected Bluetooth devices in the DSH bottom bar on macOS.",
+    "detail": "docs/DETAIL.md"
+  }
+}
