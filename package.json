@@ -1,6 +1,6 @@
 {
   "name": "dsh-bluetooth-battery",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "在 DeepSeek Harness 底栏显示 Mac 已连接蓝牙设备的电量。",
   "type": "module",
   "license": "MIT",
