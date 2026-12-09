@@ -6,8 +6,6 @@
 
 ![Bluetooth battery levels in the DSH bottom bar](docs/battery-bar.png)
 
-*The screenshot shows a mouse, a bone-conduction headset and a Bluetooth remote connected at the same time; the trailing em dash means macOS did not report a battery level for the remote.*
-
 ## What it does
 
 A single row of device levels sits at the bottom right of the DSH window, next to the rest of the session status:
@@ -16,7 +14,7 @@ A single row of device levels sits at the bottom right of the DSH window, next t
 - **An icon per device type**: mouse, keyboard, headset and remote have their own line icons; anything unrecognised falls back to a generic Bluetooth icon.
 - **Split battery levels**: earbuds and cases that report separately show left / right / case values.
 - **Low-battery warning**: the percentage switches to the warning colour at 20% or below.
-- **No network, no files**: the data comes from the local `system_profiler` Bluetooth report; the plugin writes nothing and makes no external requests.
+- **No network, no files**: the data comes from the local Bluetooth report and accessory power information; the plugin writes nothing and makes no external requests.
 
 ## Install
 
@@ -48,8 +46,8 @@ Restart DeepSeek Harness afterwards. Changes to `client.js` apply on page reload
 ## How it works
 
 - The UI is registered on the `shell.bottom` slot and styles itself only with the host `--dsw-*` tokens, so it follows the light and dark themes.
-- `index.js` registers `GET /dsh-bluetooth-battery/api/devices`, reachable only by the local session owner, and coalesces concurrent requests into one `system_profiler` call (8 second timeout).
-- Levels are read from `device_batteryLevelMain` / `Left` / `Right` / `Case`; anything that is not an integer between 0 and 100 is treated as unavailable.
+- `index.js` registers `GET /dsh-bluetooth-battery/api/devices`, reachable only by the local session owner, and shares one device read across concurrent requests.
+- The plugin uses battery levels from the Bluetooth report when available. For devices without a level, it reads accessory power information from `pmset -g accps -xml` and matches by device name, checking vendor and product IDs when available.
 
 ## License
 
